@@ -8,8 +8,10 @@ If the skills `superpowers:brainstorming` and `superpowers:writing-plans` are av
 
 1. Tell the user in one or two lines that you'll plan this with Superpowers and that you'll write the README(s) at the end.
 2. Set `superpowers: yes` in `.pair-build/progress.md`.
-3. Invoke `superpowers:brainstorming` and follow the Superpowers flow (brainstorming → writing-plans → execution). Their approval gates replace the step loop below.
-4. When the implementation is done, come back here and go to step 3 (Finish).
+3. Invoke `superpowers:brainstorming` and follow the Superpowers flow (brainstorming → writing-plans → execution). Its approval gates (design approval, plan approval) replace the step-by-step approvals below. Tell the user that execution then runs task by task without stopping after each one.
+4. **Keep updating** `.pair-build/progress.md` throughout: set `step` to the current Superpowers phase (`brainstorming`, `plan: <path>`, `executing task N`), and record the plan file path.
+5. **Resuming** with `superpowers: yes`: read the recorded plan path and continue the Superpowers flow from there (for execution, its own ledger says which tasks are done). Don't restart brainstorming.
+6. When the implementation is done, come back to pair-build and go to step 3 (Finish) below. Don't let Superpowers' own finishing step end the session before the READMEs are written.
 
 ## 2. Otherwise — the step loop
 

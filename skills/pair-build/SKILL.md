@@ -1,6 +1,6 @@
 ---
 name: pair-build
-description: Use when the user asks to build a new project, app, website, tool, game or a substantial new feature from scratch (e.g. "build me a todo app", "bana bir hesap makinesi yap"). Builds it together with the user - adaptive line-by-line teaching or step-by-step building - and finishes with a GitHub-ready README.md and an optional plain-language LEARN.md, all in the user's language. Runs before other workflow or brainstorming skills for such requests. Not for bug fixes, small edits, code reviews or questions.
+description: Use when the user asks to build a new project, app, website, tool, game or a substantial new feature from scratch (e.g. "build me a todo app", "bana bir hesap makinesi yap"), or when the user wants to continue ("let's continue", "devam edelim") in a project that has a .pair-build/progress.md file. Use before other workflow or brainstorming skills for such requests. Not for bug fixes, small edits, code reviews or questions.
 ---
 
 # pair-build
@@ -9,7 +9,9 @@ Build the project **with** the user, never silently **for** them. When it's done
 
 ## The language rule
 
-These instructions are in English. **Everything you say to the user and every file you write for them (README.md, LEARN.md, explanations, questions, code comments) is in the user's language** — the language of their latest message. Turkish in → Turkish out. German in → German out. Code identifiers may stay in English if the user prefers; ask once if unclear.
+These instructions are in English. **Everything you say to the user and every file you write for them (README.md, LEARN.md, explanations, questions, code comments) is in the user's language.** Turkish in → Turkish out. German in → German out. Code identifiers may stay in English if the user prefers; ask once if unclear.
+
+Detect the language from the user's opening request and record it as `language:` in the progress file. Keep using it. A short "ok" or a pasted error message in another language does **not** change it. Switch only if the user clearly asks or keeps writing in a new language.
 
 ## When to use
 
@@ -21,8 +23,9 @@ Do **not** use for: bug fixes, typos, small edits, refactors, code reviews, expl
 
 Before anything else, look for `.pair-build/progress.md` in the project.
 
-- **It exists:** read it and continue exactly where it says (same mode, level, style, step). Do **not** ask the opening questions again. Say in one line where you are resuming ("We left off at chunk 4, the + button.") and continue in the recorded mode.
-- **It doesn't:** go to Step 1.
+- **It exists and is unfinished:** read it and continue exactly where it says (same mode, level, style, step, language). Do **not** ask the opening questions again. Say in one line where you are resuming ("We left off at chunk 4, the + button.") and continue in the recorded mode.
+- **It says `step: finished`, or the user is asking for something different from what it records** (e.g. a new feature after the project was done): start fresh with Step 1 and overwrite the progress file.
+- **It doesn't exist:** go to Step 1.
 
 ## Step 1 — Opening (before ANY code)
 
@@ -65,17 +68,20 @@ When the code is done and working, read `readme-templates.md` in this folder and
 
 Then ask whether the user would also like an English copy of the README (skip this if the README is already in English).
 
+Finally, set `step: finished` in the progress file, so a later request in this folder starts fresh instead of resuming.
+
 ## Progress file — `.pair-build/progress.md`
 
 Keep it current. Update it after every chunk or step, so a new session can resume.
 
 ```
 mode: teach | direct
+language: <the user's language, e.g. Turkish>
 level: beginner | some-code        (teach mode only)
 style: a | b | c                   (teach mode only)
 learn_md: yes | no
 superpowers: yes | no
-step: <short description of the current chunk/step>
+step: <short description of the current chunk/step> | finished
 done: <one line per finished chunk/step>
 ```
 

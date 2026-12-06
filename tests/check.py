@@ -113,6 +113,25 @@ def test_repo_readmes():
     check("README.md" in read("README.tr.md"), "README.tr.md must link README.md")
 
 
+def test_final_review_fixes():
+    skill = read("skills/pair-build/SKILL.md")
+    fm = frontmatter(skill)
+    # 1. Resume must be triggerable by "let's continue" in a folder with a progress file.
+    check(".pair-build/progress.md" in fm, "description must trigger on continuing a project with .pair-build/progress.md")
+    # 2. A finished project must not be resumed by a new request.
+    check("step: finished" in skill, "Closing must write 'step: finished' to the progress file")
+    check(re.search(r"finished.*Step 1", skill, re.S), "Step 0 must start fresh when the progress file says finished")
+    # 3. Superpowers path keeps progress current and knows how to resume.
+    direct = read("skills/pair-build/direct-mode.md")
+    check("superpowers: yes" in direct and "resum" in direct.lower(), "direct-mode.md must say how to resume a Superpowers run")
+    check("keep updating" in direct.lower(), "direct-mode.md must keep progress.md updated during Superpowers execution")
+    # 5. Language is fixed in the progress file, not flipped by one message.
+    check(re.search(r"^language:", skill, re.M), "progress file format must have a language: line")
+    # 6. No hardcoded Turkish language link in the template.
+    tmpl = read("skills/pair-build/readme-templates.md")
+    check("[Türkçe](README.md)" not in tmpl, "readme-templates.md must not hardcode the Türkçe link")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

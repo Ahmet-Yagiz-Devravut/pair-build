@@ -35,4 +35,4 @@ For someone who doesn't know how to code but wants to learn. Plain everyday word
 
 ## After writing
 
-Tell the user which files you wrote. Then, **if the README isn't in English**, ask whether they'd like an English copy. If yes, write it as `README.en.md` and add a language link at the top of both files (`[English](README.en.md) | [Türkçe](README.md)`).
+Tell the user which files you wrote. Then, **if the README isn't in English**, ask whether they'd like an English copy. If yes, write it as `README.en.md` and add a language link at the top of both files: `[English](README.en.md) | [<name of the user's language, in that language>](README.md)`, e.g. `Deutsch` or `Español`.
