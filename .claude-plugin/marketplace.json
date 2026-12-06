@@ -3,6 +3,9 @@
   "owner": {
     "name": "Ahmet-Yagiz-Devravut"
   },
+  "metadata": {
+    "description": "pair-build: build projects together with Claude. Adaptive line-by-line teaching or step-by-step building, finished with README.md and LEARN.md in your language."
+  },
   "plugins": [
     {
       "name": "pair-build",

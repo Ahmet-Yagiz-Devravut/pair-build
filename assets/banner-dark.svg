@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+  <title id="t">pair-build</title>
+  <desc id="d">Build it with Claude, not just by Claude.</desc>
+  <rect width="1200" height="320" rx="20" fill="#0D1117"/>
+  <g opacity="0.55" fill="none" stroke="#30363D" stroke-width="1">
+    <path d="M940 0 V320"/><path d="M980 0 V320"/><path d="M1020 0 V320"/><path d="M1060 0 V320"/><path d="M1100 0 V320"/><path d="M1140 0 V320"/><path d="M1180 0 V320"/>
+    <path d="M940 0 H1200"/><path d="M940 40 H1200"/><path d="M940 80 H1200"/><path d="M940 120 H1200"/><path d="M940 160 H1200"/><path d="M940 200 H1200"/><path d="M940 240 H1200"/><path d="M940 280 H1200"/>
+  </g>
+  
+  <g transform="translate(80,80) scale(1.6)">
+    <rect x="0" y="0" width="100" height="100" rx="24" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <path d="M44 28 L22 50 L44 72" fill="none" stroke="#3FB9A3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 28 L78 50 L56 72" fill="none" stroke="#A493F0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="46" y="44" width="8" height="12" rx="2" fill="#E6EDF3"/>
+  </g>
+  <text x="300" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#E6EDF3" letter-spacing="-1.5">pair-build</text>
+  <text x="302" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#9198A1">Build it <tspan fill="#3FB9A3" font-weight="600">with</tspan> Claude, not just <tspan fill="#A493F0" font-weight="600">by</tspan> Claude.</text>
+  <rect x="300" y="232" width="108" height="34" rx="17" fill="#12302B"/><text x="354" y="254" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3FB9A3">Teach mode</text><rect x="420.0" y="232" width="117" height="34" rx="17" fill="#251F3D"/><text x="478" y="254" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#A493F0">Direct mode</text><rect x="548.6" y="232" width="168" height="34" rx="17" fill="#12302B"/><text x="633" y="254" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3FB9A3">README + LEARN.md</text><rect x="728.8" y="232" width="125" height="34" rx="17" fill="#251F3D"/><text x="791" y="254" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#A493F0">Any language</text>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" fill="#9198A1">
+    <text x="972" y="118">// chunk 3 of 9</text>
+    <text x="972" y="150"><tspan fill="#3FB9A3">you</tspan>: name it greeting</text>
+    <text x="972" y="182"><tspan fill="#A493F0">claude</tspan>: line 1 does…</text>
+    <text x="972" y="214">✓ you wrote 4/10</text>
+  </g>
+</svg>

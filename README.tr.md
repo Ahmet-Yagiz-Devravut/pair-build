@@ -1,120 +1,204 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="pair-build: Claude ile birlikte yaz, Claude'a yazdırma" width="100%">
+  </picture>
+</p>
 
-# 🤝 pair-build
+<p align="center">
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/license-MIT-0F7B6C?style=flat-square"></a>
+  <a href="https://docs.claude.com/en/docs/claude-code/plugins"><img alt="Claude Code eklentisi" src="https://img.shields.io/badge/Claude_Code-plugin-6E56CF?style=flat-square"></a>
+  <img alt="Sürüm 0.1.0" src="https://img.shields.io/badge/version-0.1.0-59636E?style=flat-square">
+  <a href="CONTRIBUTING.md"><img alt="PR'lar açık" src="https://img.shields.io/badge/PRs-welcome-0F7B6C?style=flat-square"></a>
+</p>
 
-**Yapay zekâ senin *yerine* yazmasın. Onunla *birlikte* yaz.**
-
-Projeni **seninle birlikte** yazan bir Claude Code eklentisi. Öğrenmek istersen satır satır, sadece bitsin istersen adım adım ilerler. Sonunda GitHub'a hazır bir `README.md` ve sade dilde bir `LEARN.md` yazar, hem de **senin** dilinde.
-
-[English](README.md) · [Kurulum](#kurulum) · [Nasıl çalışır](#nasıl-çalışır) · [Örnek](#örnek)
-
-</div>
+<p align="center">
+  <a href="README.md">English</a> · <b>Türkçe</b>
+</p>
 
 ---
 
-## Neden
+**pair-build**, Claude'un bir projeyi seninle *nasıl* yazdığını değiştiren bir [Claude Code](https://docs.claude.com/en/docs/claude-code) eklentisi. Claude bitmiş bir uygulamayı klasörüne bırakıp gitmez; projeyi **seninle birlikte** yazar. Öğrenmek istersen satır satır öğretir. Sadece bitsin istersen her adımda onayını alarak adım adım yazar. Sonunda GitHub'a hazır bir `README.md` ve istersen sade dilde bir `LEARN.md` yazar, hem de **senin** dilinde.
 
-Yapay zekâ koca bir uygulamayı tek mesajda yazabiliyor. Elinde senin yazmadığın, anlamadığın ve dürüstçe "benim" diyemediğin bir kod kalıyor.
+Amaç şu: proje bittiğinde gönül rahatlığıyla *"Bunu Claude ile birlikte yazdım"* diyebilmen ve ne yazdığını anlaman.
 
-**pair-build** bunu değiştiriyor. Claude tek satır yazmadan önce sana iki soru soruyor:
+## İçindekiler
 
-1. *"Projeyi parça parça anlatan ek bir README ister misin?"*
-2. *"Her satırı neden ve nasıl yazdığımızı, birlikte yazarken basitçe anlatmamı ister misin?"*
+- [Özellikler](#özellikler)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [Nasıl çalışır](#nasıl-çalışır)
+- [Örnek](#örnek)
+- [SSS](#sss)
+- [Yol haritası](#yol-haritası)
+- [Katkı](#katkı)
 
-Sonra projeyi **seninle birlikte** yazıyor. Böylece sonunda gönül rahatlığıyla şunu diyebiliyorsun: **"Bunu Claude ile birlikte yazdım."**
+## Özellikler
 
-## Nasıl çalışır
+| | |
+|---|---|
+| **Kod yazmadan önce sorar** | İlk satırdan önce iki soru sorar: *LEARN.md ister misin? Yazarken her satırı anlatayım mı?* |
+| **Uyarlanabilir öğretim** | Kod yaklaşık 10 satırlık parçalarla yazılır. Seviyene göre Claude anlatır, karar vermeni ister ya da kodu sana yazdırır. |
+| **Adım adım yazım** | Direkt modda bile Claude projenin tamamını bir anda yazmaz. Plan yapar, bir adımı yazar, sonucu gösterir ve onayını bekler. |
+| **İki README** | GitHub için `README.md`, henüz kod bilmeyen birine projeyi anlatan `LEARN.md`. LEARN.md'de bir sözlük ve alıştırmalar da var. |
+| **Senin dilin** | Skill İngilizce yazılmıştır, ama Claude seninle senin dilinde konuşur ve her dosyayı o dilde yazar. |
+| **Kaldığın yerden devam** | İlerleme `.pair-build/progress.md` dosyasında tutulur. Bugün bırakıp yarın devam edebilirsin. |
+| **Superpowers ile uyumlu** | [Superpowers](https://github.com/obra/superpowers) kuruluysa direkt mod planlamayı ona bırakır. |
 
-### 🎓 Öğretmen modu: "evet, anlat"
+## Hızlı başlangıç
 
-Kod **yaklaşık 10 satırlık parçalar** halinde yazılır. Nasıl katılacağın senin seviyene göre değişir:
-
-| Stil | Ne olur | Kimin için |
-|---|---|---|
-| **a. Göster ve anlat** | Claude parçayı yazar ve her satırı sıfırdan anlatır | Hiç bilmeyenler, ilk parçalar |
-| **b. Önce sor, sonra yaz** | Claude önce *sana* bir soru sorar ya da karar bırakır, sonra senin kararınla yazar ve anlatır | Isınmaya başlayanlar |
-| **c. Sen yaz** | Claude ne yapılacağını anlatır, kodu **sen** yazarsın, Claude kontrol edip hataları nazikçe düzeltir | Biraz kod bilenler |
-
-Hiç kod yazmadın mı? **a** ile başlarsın, anladıkça **b**'ye, hazır olunca **c**'ye geçersin. Bir parçada iki kez takılırsan o parça **b** ile yapılır. Kimse azarlanmaz.
-
-### ⚡ Direkt mod: "sen yaz"
-
-Kodu Claude yazar, ama **asla tek seferde** değil. Önce kısa bir plan gösterir, sonra her adımı kısa bir *ne ve neden* açıklamasıyla yapar ve onayını bekler. [Superpowers](https://github.com/obra/superpowers) kuruluysa planlamayı ona devreder.
-
-### 📄 Sonunda
-
-- **`README.md`**: GitHub'a hazır, düzgün bir README (özellikler, kurulum, kullanım, yapı, emeği geçenler)
-- **`LEARN.md`** *(isteğe bağlı)*: projenin tamamı, henüz kod bilmeyen biri için anlatılır. Bir sözlük ve "sırada ne var" alıştırmaları da içerir.
-- İngilizce kopyası da olsun mu? Sorar ve `README.en.md` dosyasını yazar.
-
-### 🌍 Senin dilin
-
-Skill İngilizce yazılmış, ama **seninle senin dilinde konuşur ve her şeyi senin dilinde yazar**: Türkçe, Almanca, İspanyolca, Japonca, sen hangi dilde yazarsan.
-
-### 💾 Kaldığın yerden devam
-
-İlerlemen (mod, seviye, hangi parçada olduğun) `.pair-build/progress.md` dosyasında tutulur. Oturumu kapatıp ertesi gün devam edebilirsin.
-
-## Kurulum
-
-Claude Code içinde:
+**1. Kur** (Claude Code içinde):
 
 ```
 /plugin marketplace add Ahmet-Yagiz-Devravut/pair-build
 /plugin install pair-build@pair-build
 ```
 
-**Elle kurulum (sadece skill):** `skills/pair-build` klasörünü `~/.claude/skills/` içine kopyala.
+<details>
+<summary>Elle kurulum (sadece skill)</summary>
 
-## Kullanım
+`skills/pair-build` klasörünü `~/.claude/skills/` içine kopyala. Skill tek başına da çalışır; sadece `/pair-build` komutu olmaz.
 
-Claude'dan bir şey yapmasını iste, yeter:
+</details>
+
+**2. Yeni bir şey iste:**
 
 ```
-bana bir hava durumu uygulaması yap
+bana bir bahşiş hesaplayıcı yap
 ```
 
 Ya da doğrudan başlat:
 
 ```
-/pair-build tarayıcıda yılan oyunu
+/pair-build tarayıcıda çalışan bir yılan oyunu
 ```
 
-Hata düzeltme, küçük değişiklik ya da soru için devreye **girmez**. Sadece yeni bir şey yaparken çalışır.
+pair-build sadece yeni bir şey yaparken devreye girer. Hata düzeltme, küçük değişiklik, kod inceleme ve sorularda Claude her zamanki gibi çalışır.
+
+## Nasıl çalışır
+
+```mermaid
+flowchart LR
+    A["Sen: bana X yap"] --> B{"İki soru"}
+    B -->|"Her satırı anlat"| T["Öğretmen modu"]
+    B -->|"Sen yaz"| D["Direkt mod"]
+    T --> TA["a · Claude yazar<br/>ve anlatır"]
+    TA --> TB["b · Sen karar verirsin,<br/>Claude yazar"]
+    TB --> TC["c · Sen yazarsın,<br/>Claude kontrol eder"]
+    D --> DS["Plan → bir adım →<br/>sonuç → onayın"]
+    TC --> R["README.md<br/>+ LEARN.md"]
+    DS --> R
+```
+
+### Öğretmen modu
+
+Kod yaklaşık 10 satırlık parçalar halinde yazılır. Nasıl katılacağın seviyene bağlıdır ve öğrendikçe değişir:
+
+| Stil | Ne olur | Kimler buradan başlar |
+|---|---|---|
+| **a · Göster ve anlat** | Claude parçayı yazar, her satırı sıfırdan anlatır, sonra kısa bir kontrol sorusu sorar. | Hiç kod yazmamış olanlar |
+| **b · Önce sor, sonra yaz** | Claude yazmadan önce *sana* bir soru sorar ya da karar bırakır ("buton ne yazsın?"). Sonra senin istediğin gibi yazar ve anlatır. | Birkaç doğru cevaptan sonra |
+| **c · Sen yaz** | Claude ne yapılacağını anlatır, kodu sen yazarsın. Claude kontrol eder, hataları nazikçe ve nedenini açıklayarak düzeltir. | Biraz kod bilenler |
+
+c stilinde aynı parçada iki kez takılırsan Claude o parçayı b stiliyle yapar, sonra c'ye geri döner. Kimse azarlanmaz. b ve c stilinde her parçada senin verdiğin en az bir gerçek karar ya da yazdığın en az bir satır bulunur. Böylece "birlikte yazdık" sözü doğru kalır.
+
+### Direkt mod
+
+Kodu Claude yazar, ama asla tek seferde değil. Kısa bir plan gösterir, sonra her adımı tek satırlık bir *ne ve neden* açıklamasıyla yapar, sonucu gösterir ve onayını bekler. Modlar arasında istediğin an geçebilirsin ("gerisini sen yaz", "dur, bunu anlat").
+
+### Sonunda
+
+| Dosya | Kimin için | İçerik |
+|---|---|---|
+| `README.md` | GitHub ziyaretçileri | Özellikler, kurulum, kullanım, proje yapısı, kullanılan teknolojiler, lisans, emeği geçenler |
+| `LEARN.md` *(isteğe bağlı)* | Kod öğrenenler | Projenin ne yaptığı gündelik dille, parçaların nasıl birleştiği, dosya dosya açıklama, sözlük, alıştırmalar |
+| `README.en.md` *(isteğe bağlı)* | Dünyanın geri kalanı | README başka bir dildeyse önerilen İngilizce kopya |
 
 ## Örnek
 
-> **Sen:** bana bir hesap makinesi yap
->
-> **Claude:** Hadi birlikte yapalım! Tarayıcıda çalışan basit bir hesap makinesi öneriyorum. İki kısa soru:
-> 1. Projeyi sade bir dille anlatan ek bir LEARN.md ister misin?
-> 2. Her satırı neden ve nasıl yazdığımızı yazarken anlatayım mı, yoksa ben yazıp her adımı mı özetleyeyim?
->
-> **Sen:** evet, anlat. hiç kod yazmadım
->
-> **Claude:** *(1. parça, a stili)* İşte sayfanın iskeleti, yaklaşık 10 satır, her biri tek tek anlatılmış… Küçük soru: sence `id` ne işe yarıyor?
->
-> *…birkaç parça sonra, b stili…*
->
-> **Claude:** Sırada "+" butonu var. Yazmadan önce: tıklanınca ne olsun? Sen karar ver.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+    <img src="assets/demo-light.svg" alt="Öğretmen modundan örnek konuşma: iki açılış sorusu, satır satır anlatılan ilk parça, ardından kullanıcıya bırakılan bir karar" width="760">
+  </picture>
+  <br>
+  <sub>Öğretmen modunun akışını gösteren örnek bir konuşma. Claude sen hangi dilde yazarsan o dilde cevap verir; Türkçe yazarsan Türkçe.</sub>
+</p>
 
-## Repo yapısı
+## SSS
+
+<details>
+<summary><b>Beni yavaşlatır mı?</b></summary>
+
+Öğretmen modu bilerek daha yavaştır, çünkü öğreniyorsun. Direkt mod adımlar arasına sadece kısa bir onay ekler. İstediğin an direkt moda geçebilirsin.
+
+</details>
+
+<details>
+<summary><b>Her istekte iki soru mu soracak?</b></summary>
+
+Hayır. Sadece yeni bir şey yaparken devreye girer: bir proje, bir uygulama, bir araç ya da büyükçe bir özellik. Hata düzeltme, küçük değişiklik, kod inceleme ve sorular her zamanki gibi çalışır.
+
+</details>
+
+<details>
+<summary><b>Hangi dilleri destekliyor?</b></summary>
+
+Claude'un konuştuğu her dili. İlk isteğinin dili kaydedilir. Kısa bir "ok" yazman ya da İngilizce bir hata mesajı yapıştırman dili değiştirmez.
+
+</details>
+
+<details>
+<summary><b>Projemde zaten bir README varsa?</b></summary>
+
+pair-build onun üzerine sormadan yazmaz. Önce sorar ve varsayılan olarak yaptığın şey için ayrı bir bölüm ekler.
+
+</details>
+
+<details>
+<summary><b>Superpowers gerekli mi?</b></summary>
+
+Hayır, pair-build tek başına çalışır. Superpowers kuruluysa direkt mod planlamayı ona bırakır. Öğretmen modunu ise her zaman pair-build yönetir.
+
+</details>
+
+<details>
+<summary><b>Yarın devam edebilir miyim?</b></summary>
+
+Evet. Aynı klasörü açıp "devam edelim" demen yeterli. Claude `.pair-build/progress.md` dosyasını okur ve aynı parçadan, aynı mod ve stille devam eder. `.pair-build/` klasörünü `.gitignore` dosyana eklemeyi unutma; Claude da bunu önerir.
+
+</details>
+
+## Yol haritası
+
+- [ ] Gerçek bir oturumdan kaydedilmiş demo GIF'i
+- [ ] `tests/scenarios/` için daha fazla davranış senaryosu (daha çok dil, daha çok proje türü)
+- [ ] Öğretmen modunun sonunda isteğe bağlı küçük bir sınav
+- [ ] Bu README'nin başka dillere çevirileri
+
+Fikirlerini bekliyoruz. [Issue aç](https://github.com/Ahmet-Yagiz-Devravut/pair-build/issues/new/choose).
+
+## Proje yapısı
 
 ```
-.claude-plugin/        eklenti + marketplace tanımları
+.claude-plugin/          eklenti ve marketplace tanımları, ikon
 skills/pair-build/
-  SKILL.md             ana akış: sorular → mod → kapanış
-  teach-mode.md        uyarlanabilir a / b / c öğretimi
-  direct-mode.md       adım adım yazım, Superpowers'a devir
-  readme-templates.md  README.md + LEARN.md şablonları
-commands/pair-build.md /pair-build komutu
-tests/                 yapısal kontroller + davranış senaryoları
+  SKILL.md               ana akış: sorular → mod → kapanış
+  teach-mode.md          uyarlanabilir a / b / c öğretimi
+  direct-mode.md         adım adım yazım, Superpowers'a devir
+  readme-templates.md    README.md ve LEARN.md şablonları
+commands/pair-build.md   /pair-build komutu
+tests/                   yapısal kontroller ve davranış senaryoları
+assets/                  README görselleri (scripts/make_assets.py üretir)
 ```
 
 ## Katkı
 
-Issue ve PR'lar memnuniyetle karşılanır, özellikle README örneklerinin çevirileri ve `tests/scenarios/` için yeni davranış senaryoları. PR açmadan önce `python tests/check.py` çalıştır.
+Hata bildirimleri, yeni davranış senaryoları, çeviriler ve metin iyileştirmeleri memnuniyetle karşılanır. Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında. Pull request açmadan önce şunu çalıştır:
+
+```
+python tests/check.py
+```
 
 ## Lisans
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Ahmet-Yagiz-Devravut

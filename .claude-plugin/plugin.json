@@ -8,5 +8,13 @@
   "license": "MIT",
   "repository": "https://github.com/Ahmet-Yagiz-Devravut/pair-build",
   "homepage": "https://github.com/Ahmet-Yagiz-Devravut/pair-build",
-  "keywords": ["teaching", "pair-programming", "readme", "beginners", "learn-to-code", "education"]
+  "keywords": [
+    "teaching",
+    "pair-programming",
+    "readme",
+    "beginners",
+    "learn-to-code",
+    "education"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
