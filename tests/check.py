@@ -77,6 +77,32 @@ def test_command():
     check("pair-build" in text and "$ARGUMENTS" in text, "command must invoke pair-build with $ARGUMENTS")
 
 
+def test_teach_mode():
+    text = read("skills/pair-build/teach-mode.md")
+    for needle in ("Style a", "Style b", "Style c", "10 lines", "stuck", "user's language",
+                   "progress.md", "boilerplate"):
+        check(needle.lower() in text.lower(), f"teach-mode.md must cover '{needle}'")
+
+
+def test_direct_mode():
+    text = read("skills/pair-build/direct-mode.md")
+    for needle in ("superpowers:brainstorming", "superpowers:writing-plans", "approval",
+                   "readme-templates.md", "progress.md"):
+        check(needle.lower() in text.lower(), f"direct-mode.md must cover '{needle}'")
+
+
+def test_readme_templates():
+    text = read("skills/pair-build/readme-templates.md")
+    for needle in ("README.md", "LEARN.md", "Glossary", "Built together with Claude",
+                   "README.en.md", "already exists", "user's language"):
+        check(needle.lower() in text.lower(), f"readme-templates.md must cover '{needle}'")
+
+
+def test_no_outside_paths_in_skill():
+    for p in SKILL_DIR.glob("*.md"):
+        check("../" not in p.read_text(encoding="utf-8"), f"{p.name} must not reference paths outside the skill folder")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
