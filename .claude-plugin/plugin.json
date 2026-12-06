@@ -1,0 +1,12 @@
+{
+  "name": "pair-build",
+  "version": "0.1.0",
+  "description": "Build projects WITH Claude, not just by Claude: adaptive line-by-line teaching or step-by-step building, finished with a GitHub-ready README and a plain-language LEARN.md, in your own language.",
+  "author": {
+    "name": "Ahmet-Yagiz-Devravut"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Ahmet-Yagiz-Devravut/pair-build",
+  "homepage": "https://github.com/Ahmet-Yagiz-Devravut/pair-build",
+  "keywords": ["teaching", "pair-programming", "readme", "beginners", "learn-to-code", "education"]
+}

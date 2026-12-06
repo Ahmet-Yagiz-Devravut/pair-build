@@ -1,0 +1,13 @@
+{
+  "name": "pair-build",
+  "owner": {
+    "name": "Ahmet-Yagiz-Devravut"
+  },
+  "plugins": [
+    {
+      "name": "pair-build",
+      "source": "./",
+      "description": "Build projects together with Claude: adaptive teaching, step-by-step building, README + LEARN.md in your language."
+    }
+  ]
+}
