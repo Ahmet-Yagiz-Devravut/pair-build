@@ -103,6 +103,16 @@ def test_no_outside_paths_in_skill():
         check("../" not in p.read_text(encoding="utf-8"), f"{p.name} must not reference paths outside the skill folder")
 
 
+def test_repo_readmes():
+    for rel in ("README.md", "README.tr.md"):
+        text = read(rel)
+        check(f"/plugin marketplace add {OWNER_REPO}" in text, f"{rel} must contain the marketplace install line")
+        check("/plugin install pair-build@pair-build" in text, f"{rel} must contain the plugin install line")
+        check("~/.claude/skills" in text, f"{rel} must explain manual copy install")
+    check("README.tr.md" in read("README.md"), "README.md must link README.tr.md")
+    check("README.md" in read("README.tr.md"), "README.tr.md must link README.md")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
