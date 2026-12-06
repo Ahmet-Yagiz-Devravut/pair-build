@@ -42,6 +42,41 @@ def test_manifests():
     check(".pair-build/" in gi, ".gitignore must ignore .pair-build/")
 
 
+SKILL_DIR = ROOT / "skills" / "pair-build"
+
+
+def read(rel):
+    p = ROOT / rel
+    if not p.exists():
+        failures.append(f"missing {rel}")
+        return ""
+    return p.read_text(encoding="utf-8")
+
+
+def frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    return m.group(1) if m else ""
+
+
+def test_skill_md():
+    text = read("skills/pair-build/SKILL.md")
+    fm = frontmatter(text)
+    check(re.search(r"^name:\s*pair-build\s*$", fm, re.M), "SKILL.md frontmatter name must be pair-build")
+    check(re.search(r"^description:\s*.*Use when", fm, re.M), "SKILL.md description must start a 'Use when' trigger")
+    check(len(text.splitlines()) <= 170, "SKILL.md should stay short (<=170 lines)")
+    for ref in ("teach-mode.md", "direct-mode.md", "readme-templates.md", ".pair-build/progress.md"):
+        check(ref in text, f"SKILL.md must reference {ref}")
+    check("user's language" in text, "SKILL.md must state the user's-language rule")
+    # Portability: the skill must not reach outside its own folder.
+    check("../" not in text, "SKILL.md must not reference paths outside the skill folder")
+
+
+def test_command():
+    text = read("commands/pair-build.md")
+    check(frontmatter(text) and "description:" in frontmatter(text), "command needs frontmatter description")
+    check("pair-build" in text and "$ARGUMENTS" in text, "command must invoke pair-build with $ARGUMENTS")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
