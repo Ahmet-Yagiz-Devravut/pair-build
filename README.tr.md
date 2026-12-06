@@ -34,7 +34,7 @@ Amaç şu: proje bittiğinde gönül rahatlığıyla *"Bunu Claude ile birlikte 
 
 ## Özellikler
 
-| | |
+| Özellik | Ne yapar |
 |---|---|
 | **Kod yazmadan önce sorar** | İlk satırdan önce iki soru sorar: *LEARN.md ister misin? Yazarken her satırı anlatayım mı?* |
 | **Uyarlanabilir öğretim** | Kod yaklaşık 10 satırlık parçalarla yazılır. Seviyene göre Claude anlatır, karar vermeni ister ya da kodu sana yazdırır. |
@@ -77,7 +77,7 @@ pair-build sadece yeni bir şey yaparken devreye girer. Hata düzeltme, küçük
 ## Nasıl çalışır
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Sen: bana X yap"] --> B{"İki soru"}
     B -->|"Her satırı anlat"| T["Öğretmen modu"]
     B -->|"Sen yaz"| D["Direkt mod"]

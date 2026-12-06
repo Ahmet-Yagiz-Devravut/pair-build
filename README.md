@@ -34,7 +34,7 @@ The goal: when the project is done, you can honestly say *"I built this with Cla
 
 ## Features
 
-| | |
+| Feature | What it does |
 |---|---|
 | **Asks before it codes** | Two questions before the first line: *Do you want a LEARN.md? Should I explain each line as we go?* |
 | **Adaptive teaching** | Code is written in ~10-line chunks. Claude explains, asks you to decide, or lets you write, depending on your level. |
@@ -77,7 +77,7 @@ pair-build only starts when you build something new. For bug fixes, small edits,
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["You: build me X"] --> B{"Two questions"}
     B -->|"Explain each line"| T["Teach mode"]
     B -->|"Just write it"| D["Direct mode"]
